@@ -1,0 +1,67 @@
+service: kalpa-ai-service
+
+# frameworkVersion: '3'
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  stage: dev
+  region: us-east-1
+  memorySize: 256
+  timeout: 30
+
+  environment:
+    AWS_REGION: us-east-1
+    DYNAMODB_TABLE: ${self:service}-${self:provider.stage}
+
+  iam:
+    role:
+      statements:
+        - Effect: Allow
+          Action:
+            - bedrock:InvokeModel
+            - bedrock:InvokeModelWithResponseStream
+          Resource: '*'
+        - Effect: Allow
+          Action:
+            - dynamodb:GetItem
+            - dynamodb:Query
+          Resource: 'arn:aws:dynamodb:${self:provider.region}:*:table/${self:provider.environment.DYNAMODB_TABLE}'
+
+functions:
+  kalpaAI:
+    handler: lambda/kalpaAI.handler
+    description: KALPA AI Assistant using Amazon Bedrock
+    events:
+      - http:
+          path: /ask
+          method: post
+          cors: true
+
+package:
+  individually: true
+  exclude:
+    - '**'
+  include:
+    - lambda/**
+
+plugins:
+  - serverless-offline
+
+resources:
+  Resources:
+    KalpaTable:
+      Type: AWS::DynamoDB::Table
+      Properties:
+        TableName: ${self:provider.environment.DYNAMODB_TABLE}
+        BillingMode: PAY_PER_REQUEST
+        AttributeDefinitions:
+          - AttributeName: userId
+            AttributeType: S
+          - AttributeName: timestamp
+            AttributeType: N
+        KeySchema:
+          - AttributeName: userId
+            KeyType: HASH
+          - AttributeName: timestamp
+            KeyType: RANGE

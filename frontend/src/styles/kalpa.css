@@ -1,0 +1,73 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Noto Sans', sans-serif;
+  background: #e0e0e0;
+  display: flex;
+  justify-content: center;
+  align-items: center; /* center phone vertically too */
+  min-height: 100vh;
+  padding: 20px; /* avoid edges on very small windows */
+}
+
+.phone-container {
+  width: 430px;
+  max-width: 430px;
+  min-width: 430px; /* always same width, mimic fixed phone viewport */
+  min-height: 100vh;
+  background: #f0faf0;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #ccc; /* subtle frame to emphasize phone shape */
+  border-radius: 24px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* prevent body from squeezing container on small windows */
+@media (max-width: 430px) {
+  body {
+    overflow-x: auto;
+  }
+}
+
+.screen-wrapper {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 70px;
+  overflow-y: auto;
+}
+
+:root {
+  --green: #2e7d32;
+  --green-light: #4caf50;
+  --green-pale: #e8f5e9;
+  --green-bg: #f0faf0;
+  --orange: #e65100;
+  --orange-light: #f57c00;
+  --orange-bg: #fff8e1;
+  --white: #ffffff;
+  --text-dark: #1a1a1a;
+  --text-muted: #666666;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 4px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Pulse animation for KALPA AI button */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 15px rgba(76, 175, 80, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(76, 175, 80, 0);
+  }
+}
